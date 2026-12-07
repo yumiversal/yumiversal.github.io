@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정보 없는 제품의 Test Basis</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<article class="article">
+  <a class="back" href="../index.html#notes">실무 사례 목록으로</a>
+  <h1>제품 정보와 히스토리가 없는 환경의 Test Basis 수립</h1>
+  <p class="meta">홍유미 | QA 엔지니어</p>
+
+  <h2>입사 당시 상황</h2>
+  <p>입사했을 때 제품은 이미 동작하고 있었지만 제품 정보와 변경 히스토리를 정리해 둔 곳이 없었습니다. QA 조직과 정책도 없어서, 어떤 동작이 맞는지 판단할 기준이 개발자의 기억과 코드뿐이었습니다. 테스트를 하려면 기대 결과가 있어야 하는데, 기대 결과를 확인할 자료가 없었습니다.</p>
+
+  <h2>기능 TC 역설계</h2>
+  <p>그래서 정리된 정보를 기다리지 않고 제품 자체를 기준으로 삼았습니다. 화면과 기능을 하나씩 따라가며 현재 동작을 기능 TC로 옮겼고, 기획 의도가 불분명한 동작은 TC에 표시해 두고 기획과 개발에 확인을 요청했습니다. 확인된 답은 다시 TC의 기대 결과에 반영했습니다.</p>
+  <p>TC 양식도 함께 정했습니다. 화면 단위로 Sub-Feature를 나누고, 행마다 수동으로 볼지 API 자동화로 볼지 검증 방법을 적고, 새로 추가한 행과 기획 변경으로 바뀐 행은 색으로 구분했습니다. 나중에 자동화 코드의 구조와도 그대로 맞물리도록 Sub-Feature 구성을 잡았습니다.</p>
+
+  <h2>기능 TC의 스펙 정본 채택</h2>
+  <p>TC가 쌓이자 팀에서 스펙을 확인할 때 TC를 먼저 찾기 시작했습니다. 기대 동작을 묻는 질문에 TC 행을 근거로 답할 수 있게 됐고, 흩어져 있던 제품 정보가 TC 한곳에 모였습니다. 결국 기능 TC가 팀 내 스펙 정본으로 쓰이게 됐습니다.</p>
+
+  <h2>기준 수립 이후 변화</h2>
+  <ul>
+    <li>릴리즈 승인 조건을 TC 기준으로 정할 수 있었습니다. TC 수행률 100%, 결함 제거율 80% 이상, Normal 등급 이상 이슈 100% 해결입니다.</li>
+    <li>QA 범위와 일정을 TC 단위로 계획할 수 있게 됐습니다.</li>
+    <li>반복 검증이 필요한 권한 영역을 골라 API 자동화로 옮길 수 있었습니다.</li>
+  </ul>
+
+  <h2>회고</h2>
+  <p>정보와 히스토리가 없는 환경에서 QA가 먼저 할 일은 테스트가 아니라 기준을 만드는 일이었습니다. 누군가 정리해 주기를 기다리는 대신 제품의 현재 동작을 기록하고, 모호한 부분을 질문으로 바꾸는 과정이 그대로 Test Basis가 됐습니다.</p>
+  <p>한계도 있었습니다. 현재 동작을 기준으로 역설계한 TC는 기존 동작에 숨은 결함까지 기대 결과로 옮길 위험이 있습니다. 그래서 기획 의도가 확인되지 않은 행은 답을 받을 때까지 표시를 남겨 두고, 확정된 기준으로 보지 않았습니다.</p>
+</article>
+</body>
+</html>

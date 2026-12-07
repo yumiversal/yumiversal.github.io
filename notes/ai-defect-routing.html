@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 서비스 결함 라우팅</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<article class="article">
+  <a class="back" href="../index.html#notes">실무 사례 목록으로</a>
+  <h1>AI 서비스 결함의 로직과 프롬프트 분리 보고</h1>
+  <p class="meta">홍유미 | QA 엔지니어</p>
+
+  <h2>AI 서비스 결함 보고의 어려움</h2>
+  <p>B2B AI 검색 서비스에는 두 종류의 동작이 섞여 있습니다. 하나는 권한 확인이나 데이터 조회처럼 코드로 보장할 수 있는 동작이고, 다른 하나는 답변 형식이나 문장 생성처럼 프롬프트로 유도할 수만 있는 동작입니다. 둘이 한 화면의 결과로 함께 나오다 보니, 결함을 보고해도 백엔드가 고칠지 프론트엔드가 고칠지 프롬프트를 고쳐야 할지 정해지지 않는 일이 많았습니다.</p>
+
+  <h2>경험 기반 원인 추정과 코드, 데이터 대조</h2>
+  <p>결함을 발견하면 바로 보고하지 않고 먼저 원인 위치를 좁혔습니다. 7년 넘게 모바일, 웹, AI 서비스의 결함을 분석해 온 경험으로, 증상을 보고 화면 표시 문제인지, 서버 로직 문제인지, 모델 응답 문제인지 가설부터 세웠습니다. 예를 들어 권한이 없는 데이터가 답변에 섞이면 조회 로직을, 같은 질문에 답변 형식이 매번 달라지면 프롬프트를 먼저 의심했습니다.</p>
+  <p>그다음 AI 에이전트로 그 가설을 코드베이스와 개발 데이터에 대조했습니다. 코드에 그 동작을 정한 로직이 있는지, 개발 데이터에서도 같은 현상이 확인되는지를 살펴 가설이 맞는지 확인했습니다. 가설을 먼저 세워 두면 에이전트에 맡길 대조 범위가 좁아지고, 에이전트가 낸 분석이 맞는지 판단할 기준도 생깁니다. 에이전트의 분석은 그대로 쓰지 않고 직접 재현해 판정했습니다.</p>
+
+  <h2>수정 지점별 분리 보고</h2>
+  <ul>
+    <li><b>로직 수정분:</b> 코드로 보장해야 하는 동작이 틀린 경우입니다. 백엔드와 프론트엔드 중 어디를 고쳐야 하는지까지 적어 해당 개발자에게 보고했습니다.</li>
+    <li><b>프롬프트 수정분:</b> 모델의 응답이 기대와 다른 경우입니다. 코드로 보장할 수 없는 한계를 함께 적고, 데이터 사이언티스트 팀에 검증 테스트를 요청했습니다.</li>
+  </ul>
+
+  <h2>분리 보고 이후 변화</h2>
+  <p>보고서마다 수정할 위치와 담당 팀이 처음부터 적혀 있어, 결함을 받은 팀이 원인 분석부터 다시 시작하지 않아도 됐습니다. 프롬프트성 이슈는 코드처럼 완전히 고쳤다고 판정할 수 없어서, 보장할 수 있는 범위와 없는 범위를 보고서에 나눠 적었습니다.</p>
+
+  <h2>회고</h2>
+  <p>AI 서비스의 QA는 결함을 찾는 것만큼 결함을 어디로 보낼지 정하는 일이 중요했습니다. 원인 위치를 먼저 좁혀 두면 QA 보고서가 그대로 수정 작업의 출발점이 됩니다.</p>
+</article>
+</body>
+</html>
